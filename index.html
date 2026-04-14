@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>City Pollution XR</title>
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+  </head>
+  <body>
+    <a-scene>
+      <a-sky color="#1a1a2e"></a-sky>
+      <a-camera position="0 3 10" look-controls wasd-controls></a-camera>
+      <a-grid position="0 0 -15" width="60" height="20" color="#333355"></a-grid>
+<a-plane position="0 0 -15" rotation="-90 0 0" width="60" height="20" color="#111133" opacity="0.8"></a-plane>
+    </a-scene>
+    <script src="js/main.js"></script>
+    <div style="position:fixed; bottom:20px; left:20px; z-index:999;">
+  <button id="toggleBtn" onclick="toggleChart()" style="
+    padding: 10px 20px;
+    background: #4A80F0;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+  ">Switch to Scatter</button>
+</div>
+  </body>
+</html>
