@@ -8,21 +8,80 @@
   </head>
   <body>
     <a-scene>
-      <a-sky color="#1a1a2e"></a-sky>
-      <a-camera position="0 3 10" look-controls wasd-controls></a-camera>
-      <a-grid position="0 0 -15" width="60" height="20" color="#333355"></a-grid>
-<a-plane position="0 0 -15" rotation="-90 0 0" width="60" height="20" color="#111133" opacity="0.8"></a-plane>
+      <a-sky color="#07111f"></a-sky>
+      <a-camera position="0 3 10" look-controls wasd-controls>
+        <a-cursor
+          id="gazeCursor"
+          color="#d8e7ff"
+          fuse="true"
+          fuse-timeout="1400"
+          raycaster="objects: .interactive"
+          geometry="primitive: ring; radiusInner: 0.012; radiusOuter: 0.02"
+          material="shader: flat; opacity: 0.95"
+          animation__fusing="property: scale; startEvents: fusing; from: 1 1 1; to: 0.82 0.82 0.82; dur: 1400"
+          animation__reset="property: scale; startEvents: mouseleave; to: 1 1 1; dur: 180">
+        </a-cursor>
+      </a-camera>
+      <a-entity light="type: ambient; color: #d8e4ff; intensity: 0.85"></a-entity>
+      <a-entity light="type: directional; color: #f6fbff; intensity: 1.15" position="8 12 6"></a-entity>
+      <a-entity light="type: point; color: #6ea8ff; intensity: 0.35; distance: 30" position="0 6 -10"></a-entity>
+      <a-grid position="0 0 -15" width="60" height="20" color="#2f4f7c" opacity="0.35"></a-grid>
+<a-plane position="0 0 -15" rotation="-90 0 0" width="60" height="20" color="#0b1729" material="shader: flat" opacity="0.96"></a-plane>
+      <a-ring position="0 0.02 -15" rotation="-90 0 0" radius-inner="7" radius-outer="7.15" color="#214d7d" opacity="0.4"></a-ring>
+      <a-ring position="0 0.021 -15" rotation="-90 0 0" radius-inner="14" radius-outer="14.15" color="#163659" opacity="0.28"></a-ring>
     </a-scene>
     <script src="js/main.js"></script>
+    <div id="infoPanel" style="
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 999;
+      padding: 14px 16px;
+      min-width: 220px;
+      background: rgba(6, 14, 26, 0.84);
+      color: white;
+      border: 1px solid rgba(138, 185, 255, 0.28);
+      border-radius: 12px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.34);
+      font-family: Arial, sans-serif;
+      backdrop-filter: blur(8px);
+    ">
+      <div style="font-size: 12px; opacity: 0.76; text-transform: uppercase; letter-spacing: 0.08em; color: #b9cdf7;">XR Data Visualisation</div>
+      <div style="font-size: 20px; font-weight: 700; margin-top: 4px;">City Pollution Dataset</div>
+      <div id="chartModeLabel" style="font-size: 14px; margin-top: 8px; color: #d6e5ff;">Chart type: Bar</div>
+    </div>
+    <div id="dataTooltipOverlay" style="
+      position: fixed;
+      right: 20px;
+      top: 20px;
+      z-index: 999;
+      min-width: 220px;
+      max-width: 280px;
+      padding: 14px 16px;
+      background: rgba(6, 14, 26, 0.92);
+      color: white;
+      border: 1px solid rgba(138, 185, 255, 0.32);
+      border-radius: 12px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.34);
+      font-family: Arial, sans-serif;
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    ">
+      <div id="dataTooltipTitle" style="font-size: 16px; font-weight: 700; color: #ffffff;"></div>
+      <div id="dataTooltipBody" style="font-size: 14px; margin-top: 6px; color: #d6e5ff; line-height: 1.45;"></div>
+    </div>
     <div style="position:fixed; bottom:20px; left:20px; z-index:999;">
   <button id="toggleBtn" onclick="toggleChart()" style="
     padding: 10px 20px;
-    background: #4A80F0;
+    background: linear-gradient(135deg, #3d7cff, #234dc8);
     color: white;
     border: none;
     border-radius: 8px;
     font-size: 15px;
     cursor: pointer;
+    box-shadow: 0 10px 24px rgba(23, 73, 187, 0.35);
   ">Switch to Scatter</button>
 </div>
   </body>

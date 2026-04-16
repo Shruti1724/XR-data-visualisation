@@ -10,6 +10,6 @@ df = df.sort_values("AQI Value", ascending=False)
 indices = [int(i * (len(df)-1) / 19) for i in range(20)]
 df = df.iloc[indices]
 
-df.to_csv("data/pollution.csv", index=False)
+df.to_csv("assets/data/pollution.csv", index=False)
 print("Done! Rows:", len(df))
 print(df[["City", "AQI Value"]].to_string())
