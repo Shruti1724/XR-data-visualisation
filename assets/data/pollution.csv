@@ -1,21 +1,16 @@
-City,Country,AQI Value,AQI Category
-Haldaur,India,500,Hazardous
-Dokri,Pakistan,170,Unhealthy
-Yangcun,China,152,Unhealthy
-Raozan,Bangladesh,113,Unhealthy for Sensitive Groups
-Lawndale,United States of America,89,Moderate
-Palenque,Mexico,77,Moderate
-Methuen,United States of America,70,Moderate
-Raynham,United States of America,65,Moderate
-Kearny,United States of America,60,Moderate
-Rulenge,United Republic of Tanzania,57,Moderate
-La Llagosta,Spain,53,Moderate
-Maamba,Zambia,50,Good
-Palani,India,47,Good
-Buerarema,Brazil,43,Good
-Tuymazy,Russian Federation,40,Good
-Ekazhevo,Russian Federation,37,Good
-Ubach Palenberg,Germany,34,Good
-Sukhodol,Russian Federation,31,Good
-Hawera,New Zealand,26,Good
-El Torno,Bolivia (Plurinational State of),6,Good
+City,State,AQI,Category,PM25,PM10,NO2,MainPollutant,HealthTip
+Delhi,Delhi,312,Hazardous,180,290,98,PM2.5,Avoid all outdoor activity. Use N95 mask.
+Ghaziabad,Uttar Pradesh,278,Very Unhealthy,156,245,82,PM2.5,Stay indoors. Run air purifier.
+Patna,Bihar,245,Very Unhealthy,138,198,71,PM2.5,Limit outdoor exposure. Wear mask.
+Lucknow,Uttar Pradesh,198,Unhealthy,112,178,65,PM10,Sensitive groups stay indoors.
+Kolkata,West Bengal,187,Unhealthy,98,165,58,PM2.5,Avoid prolonged outdoor activity.
+Kanpur,Uttar Pradesh,176,Unhealthy,94,158,54,PM10,Reduce outdoor exercise.
+Varanasi,Uttar Pradesh,165,Unhealthy,88,145,49,PM2.5,Use mask outdoors.
+Mumbai,Maharashtra,134,Unhealthy for Sensitive Groups,72,118,42,PM10,Sensitive groups limit exposure.
+Ahmedabad,Gujarat,118,Unhealthy for Sensitive Groups,61,104,38,NO2,Children avoid outdoor sports.
+Hyderabad,Telangana,98,Moderate,48,86,32,PM10,Air quality acceptable.
+Jaipur,Rajasthan,142,Unhealthy for Sensitive Groups,76,128,44,PM2.5,Elderly limit outdoor time.
+Pune,Maharashtra,88,Moderate,42,76,28,PM10,Moderate air quality today.
+Chennai,Tamil Nadu,72,Moderate,34,62,22,NO2,Generally acceptable conditions.
+Bengaluru,Karnataka,58,Moderate,26,48,18,PM2.5,Good conditions for most people.
+Mysuru,Karnataka,34,Good,14,28,11,PM10,Air quality is satisfactory.

@@ -1,88 +1,161 @@
 <!DOCTYPE html>
 <html>
-  <head>
-    <meta charset="utf-8">
-    <title>City Pollution XR</title>
-    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
-  </head>
-  <body>
-    <a-scene>
-      <a-sky color="#07111f"></a-sky>
-      <a-camera position="0 3 10" look-controls wasd-controls>
-        <a-cursor
-          id="gazeCursor"
-          color="#d8e7ff"
-          fuse="true"
-          fuse-timeout="1400"
-          raycaster="objects: .interactive"
-          geometry="primitive: ring; radiusInner: 0.012; radiusOuter: 0.02"
-          material="shader: flat; opacity: 0.95"
-          animation__fusing="property: scale; startEvents: fusing; from: 1 1 1; to: 0.82 0.82 0.82; dur: 1400"
-          animation__reset="property: scale; startEvents: mouseleave; to: 1 1 1; dur: 180">
-        </a-cursor>
-      </a-camera>
-      <a-entity light="type: ambient; color: #d8e4ff; intensity: 0.85"></a-entity>
-      <a-entity light="type: directional; color: #f6fbff; intensity: 1.15" position="8 12 6"></a-entity>
-      <a-entity light="type: point; color: #6ea8ff; intensity: 0.35; distance: 30" position="0 6 -10"></a-entity>
-      <a-grid position="0 0 -15" width="60" height="20" color="#2f4f7c" opacity="0.35"></a-grid>
-<a-plane position="0 0 -15" rotation="-90 0 0" width="60" height="20" color="#0b1729" material="shader: flat" opacity="0.96"></a-plane>
-      <a-ring position="0 0.02 -15" rotation="-90 0 0" radius-inner="7" radius-outer="7.15" color="#214d7d" opacity="0.4"></a-ring>
-      <a-ring position="0 0.021 -15" rotation="-90 0 0" radius-inner="14" radius-outer="14.15" color="#163659" opacity="0.28"></a-ring>
-    </a-scene>
-    <script src="js/main.js"></script>
-    <div id="infoPanel" style="
+
+<head>
+  <meta charset="utf-8">
+  <title>India Air Quality XR — March 2026</title>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+  <style>
+    #ui {
       position: fixed;
-      top: 20px;
-      left: 20px;
+      top: 16px;
+      left: 16px;
       z-index: 999;
-      padding: 14px 16px;
-      min-width: 220px;
-      background: rgba(6, 14, 26, 0.84);
-      color: white;
-      border: 1px solid rgba(138, 185, 255, 0.28);
-      border-radius: 12px;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.34);
-      font-family: Arial, sans-serif;
-      backdrop-filter: blur(8px);
-    ">
-      <div style="font-size: 12px; opacity: 0.76; text-transform: uppercase; letter-spacing: 0.08em; color: #b9cdf7;">XR Data Visualisation</div>
-      <div style="font-size: 20px; font-weight: 700; margin-top: 4px;">City Pollution Dataset</div>
-      <div id="chartModeLabel" style="font-size: 14px; margin-top: 8px; color: #d6e5ff;">Chart type: Bar</div>
-    </div>
-    <div id="dataTooltipOverlay" style="
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    #toggleBtn {
+      padding: 10px 18px;
+      background: rgba(30, 40, 90, 0.85);
+      color: #e0e8ff;
+      border: 1px solid #4466cc;
+      border-radius: 10px;
+      font-size: 14px;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+    }
+
+    #toggleBtn:hover {
+      background: rgba(60, 80, 160, 0.9);
+    }
+
+    #legend {
+      background: rgba(10, 15, 40, 0.82);
+      border: 1px solid #334488;
+      border-radius: 10px;
+      padding: 10px 14px;
+      color: #ccd6f6;
+      font-size: 12px;
+      backdrop-filter: blur(6px);
+      line-height: 2;
+    }
+
+    .ldot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+
+    #tooltip {
       position: fixed;
-      right: 20px;
-      top: 20px;
+      bottom: 24px;
+      right: 24px;
+      background: rgba(8, 12, 35, 0.92);
+      border: 1px solid #3355aa;
+      border-radius: 14px;
+      padding: 16px 20px;
+      color: #e0e8ff;
+      font-size: 13px;
+      min-width: 240px;
       z-index: 999;
-      min-width: 220px;
-      max-width: 280px;
-      padding: 14px 16px;
-      background: rgba(6, 14, 26, 0.92);
-      color: white;
-      border: 1px solid rgba(138, 185, 255, 0.32);
-      border-radius: 12px;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.34);
-      font-family: Arial, sans-serif;
-      backdrop-filter: blur(8px);
       opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
-    ">
-      <div id="dataTooltipTitle" style="font-size: 16px; font-weight: 700; color: #ffffff;"></div>
-      <div id="dataTooltipBody" style="font-size: 14px; margin-top: 6px; color: #d6e5ff; line-height: 1.45;"></div>
+      transform: translateY(10px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      backdrop-filter: blur(8px);
+      line-height: 1.9;
+    }
+
+    #tt-city {
+      font-size: 15px;
+      font-weight: bold;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+
+    #tt-aqi {
+      font-size: 13px;
+      color: #ffcc66;
+      margin-bottom: 4px;
+    }
+
+    #tt-tip {
+      color: #88ffcc;
+      margin-top: 6px;
+      font-size: 12px;
+    }
+
+    #tt-date {
+      color: #6688aa;
+      font-size: 11px;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="ui">
+    <button id="toggleBtn" onclick="toggleChart()">🔀 Scatter View</button>
+    <div id="legend">
+      <div><span class="ldot" style="background:#7e0023"></span>Hazardous (301+)</div>
+      <div><span class="ldot" style="background:#8f3f97"></span>Very Unhealthy (201–300)</div>
+      <div><span class="ldot" style="background:#ff0000"></span>Unhealthy (151–200)</div>
+      <div><span class="ldot" style="background:#ff7e00"></span>Sensitive Groups (101–150)</div>
+      <div><span class="ldot" style="background:#ffff00"></span>Moderate (51–100)</div>
+      <div><span class="ldot" style="background:#00e400"></span>Good (0–50)</div>
     </div>
-    <div style="position:fixed; bottom:20px; left:20px; z-index:999;">
-  <button id="toggleBtn" onclick="toggleChart()" style="
-    padding: 10px 20px;
-    background: linear-gradient(135deg, #3d7cff, #234dc8);
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-size: 15px;
-    cursor: pointer;
-    box-shadow: 0 10px 24px rgba(23, 73, 187, 0.35);
-  ">Switch to Scatter</button>
-</div>
-  </body>
+  </div>
+
+  <!-- Tooltip panel -->
+  <div id="tooltip">
+    <div id="tt-city">—</div>
+    <div id="tt-aqi">—</div>
+    <div id="tt-pm25">—</div>
+    <div id="tt-pm10">—</div>
+    <div id="tt-no2">—</div>
+    <div id="tt-main">—</div>
+    <div id="tt-tip">—</div>
+    <div id="tt-date">—</div>
+  </div>
+
+  <a-scene cursor="rayOrigin: mouse" raycaster="objects: .clickable">
+    <a-sky color="#050a1f"></a-sky>
+<!-- Glowing horizon ring -->
+<a-torus position="0 -1 -20" radius="35" radius-tubular="0.4"
+         color="#1133aa" opacity="0.3"
+         rotation="90 0 0"></a-torus>
+    <!-- Glowing horizon ring -->
+    <a-torus position="0 -1 -20" radius="35" radius-tubular="0.4" color="#1133aa" opacity="0.3"
+      rotation="90 0 0"></a-torus>
+    <!-- Starfield -->
+    <a-entity particle-system="preset: stars; particleCount: 800"></a-entity>
+
+    <!-- Floor -->
+    <a-plane position="0 0 -20" rotation="-90 0 0" width="60" height="30" color="#090d26" opacity="1"
+      material="roughness: 1"></a-plane>
+
+    <!-- Grid lines on floor -->
+    <a-entity position="0 0.01 -20">
+      <a-grid width="60" height="30" color="#1a2060" opacity="0.4"></a-grid>
+    </a-entity>
+
+    <a-camera position="0 4 8" wasd-controls look-controls>
+      <a-cursor color="#ffffff" fuse="false"></a-cursor>
+    </a-camera>
+
+    <!-- Ambient + directional light -->
+    <a-light type="ambient" color="#ffffff" intensity="2.5"></a-light>
+    <a-light type="directional" position="0 10 5" color="#ffffff" intensity="2.0"></a-light>
+    <a-light type="directional" position="0 5 -10" color="#ffffff" intensity="1.5"></a-light>
+    <a-light type="point" position="0 8 -20" color="#aabbff" intensity="1.8" distance="60"></a-light>
+  </a-scene>
+
+  <script src="js/main.js"></script>
+</body>
+
 </html>
