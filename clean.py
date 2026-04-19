@@ -1,4 +1,5 @@
 import pandas as pd
+from pathlib import Path
 
 df = pd.read_csv("pollution_raw.csv")
 df = df[["City", "Country", "AQI Value", "AQI Category"]]
@@ -10,6 +11,8 @@ df = df.sort_values("AQI Value", ascending=False)
 indices = [int(i * (len(df)-1) / 19) for i in range(20)]
 df = df.iloc[indices]
 
-df.to_csv("assets/data/pollution.csv", index=False)
+output = Path("public/assets/data/pollution.csv")
+output.parent.mkdir(parents=True, exist_ok=True)
+df.to_csv(output, index=False)
 print("Done! Rows:", len(df))
 print(df[["City", "AQI Value"]].to_string())
